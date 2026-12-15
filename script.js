@@ -1,15 +1,12 @@
 $(function () {
-  // Sepet bilgisi burada tutulur
   let adet = 0;
   let toplam = 0;
 
-  // Sepet bilgisini sayfada gösterir
   function guncelle() {
     $('#adet').text(adet);
     $('#toplam').text(toplam);
   }
 
-  // Her "Sepete Ekle" düğmesine tıklama olayı bağlanır
   $('.ekle').on('click', function () {
     const kart = $(this).closest('.kart');
     kart.addClass('secili');
@@ -18,7 +15,6 @@ $(function () {
     guncelle();
   });
 
-  // "Temizle" düğmesi sepeti sıfırlar
   $('#temizle').on('click', function () {
     adet = 0;
     toplam = 0;
@@ -26,7 +22,6 @@ $(function () {
     guncelle();
   });
 
-  // Kategori düğmeleri kartları süzer
   $('.filtre').on('click', function () {
     const secim = $(this).data('kategori');
     $('.filtre').removeClass('aktif');
@@ -39,7 +34,6 @@ $(function () {
     }
   });
 
-  // "Detay" düğmesi açıklamayı kaydırarak açıp kapatır
   $('.detay-dugme').on('click', function () {
     $(this).siblings('.detay').slideToggle(200);
   });
